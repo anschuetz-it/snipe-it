@@ -51,7 +51,13 @@
                      type="text" name="asset_tags[1]" id="asset_tag"
                      value="{{ old('asset_tags.1', \App\Models\Asset::autoincrement_asset()) }}" required>
               <x-form.error name="asset_tags.1" />
-          </div>
+
+              @if (! empty($latestAssetTag))
+                  <p class="help-block">
+                      {{ trans('admin/hardware/form.latest_asset_tag') }}:
+                      <strong>{{ $latestAssetTag }}</strong>
+                  </p>
+              @endif          </div>
           <div class="col-md-2 col-sm-12">
               <button type="button" class="add_field_button btn btn-sm btn-theme" name="add_field_button" onclick="Livewire.dispatch('addTagRow', { firstTag: document.getElementById('asset_tag').value })">
                   <x-icon type="plus" />
