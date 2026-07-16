@@ -82,7 +82,7 @@ return [
     'low_inventory_alert' => 'Es gibt :count Artikel, der unter dem Minimum ist oder kurz davor ist.|Es gibt :count Artikel, die unter dem Minimum sind oder kurz davor sind.',
     'min_QTY' => 'Mindestmenge',
     'name' => 'Name',
-    'new_item_checked' => 'Ein neuer Gegenstand wurde unter Ihrem Namen wurde ausgebucht, Details sind unten aufgeführt.|:count neue Gegenstände wurden unter Ihrem Namen ausgebucht, Details sind unten aufgeführt.',
+    'new_item_checked' => 'Wir freuen uns, Ihnen mitzuteilen, dass Ihr Asset angekommen ist und gerade konfiguriert wird. Sie werden bald mehr erfahren.',
     'new_item_checked_with_acceptance' => 'Ein neuer Gegenstand wurde unter Ihrem Namen ausgebucht, was Ihre Annahme erfordert, Details sind unten aufgeführt.|:count neue Gegenstände wurden unter Ihrem Namen ausgebucht, was Ihre Annahme erfordert, Details sind unten aufgeführt.',
     'new_item_checked_location' => 'Ein neuer Gegenstand wurde an :location ausgebucht, Details sind unten aufgeführt.|:count neue Gegenstände wurden an :location ausgebucht. Details sind unten aufgeführt.',
     'items_checked_out_require_acceptance' => 'Der eingecheckte Artikel benötigt die Zustimmung. |Ein oder mehrere Artikel benötigen die Zustimmung.',
