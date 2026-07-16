@@ -44,6 +44,13 @@
                      value="{{ old('asset_tags.1', \App\Models\Asset::autoincrement_asset()) }}" required>
               {!! $errors->first('asset_tags.1', '<span class="alert-msg"><i class="fas fa-times"></i> :message</span>') !!}
               {!! $errors->first('asset_tag', '<span class="alert-msg"><i class="fas fa-times"></i> :message</span>') !!}
+
+              @if (! empty($latestAssetTag))
+                  <p class="help-block">
+                     {{ trans('admin/hardware/form.latest_asset_tag') }}:
+                     <strong>{{ $latestAssetTag }}</strong>
+                  </p>
+              @endif
           </div>
           <div class="col-md-2 col-sm-12">
               <button class="add_field_button btn btn-sm btn-theme" name="add_field_button">

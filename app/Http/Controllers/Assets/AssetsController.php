@@ -18,6 +18,7 @@ use App\Models\Setting;
 use App\Models\Statuslabel;
 use App\Models\User;
 use App\Observers\AssetObserver;
+use App\Services\Assets\LatestAssetTagService;
 use App\View\Label;
 use Carbon\Carbon;
 use Com\Tecnick\Barcode\Barcode;
@@ -48,7 +49,9 @@ class AssetsController extends Controller
 
     protected $barCodeDimensions = ['height' => 2, 'width' => 22];
 
-    public function __construct()
+    public function __construct(
+        private readonly LatestAssetTagService $latestAssetTagService
+    )
     {
         $this->middleware('auth');
         parent::__construct();
@@ -87,7 +90,8 @@ class AssetsController extends Controller
         $view = view('hardware/edit')
             ->with('statuslabel_list', Helper::statusLabelList())
             ->with('item', new Asset)
-            ->with('statuslabel_types', Helper::statusTypeList());
+            ->with('statuslabel_types', Helper::statusTypeList())
+	    ->with('latestAssetTag', $this->latestAssetTagService->findLatest());
 
         if ($request->filled('model_id')) {
             $selected_model = AssetModel::find($request->input('model_id'));
@@ -758,7 +762,8 @@ class AssetsController extends Controller
             ->with('statuslabel_list', Helper::statusLabelList())
             ->with('statuslabel_types', Helper::statusTypeList())
             ->with('cloned_model', $cloned_model)
-            ->with('item', $cloned);
+            ->with('item', $cloned)
+            ->with('latestAssetTag', $this->latestAssetTagService->findLatest());
     }
 
     /**

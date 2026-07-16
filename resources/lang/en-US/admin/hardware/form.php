@@ -48,6 +48,7 @@ return [
     'serial_required_post_model_update' => ':asset_model have been updated to require a serial number. Please add a serial number for this asset.',
     'status' => 'Status',
     'tag' => 'Asset Tag',
+    'latest_asset_tag' => 'Highest existing asset tag',
     'update' => 'Asset Update',
     'warranty' => 'Warranty',
     'warranty_expires' => 'Warranty Expires',

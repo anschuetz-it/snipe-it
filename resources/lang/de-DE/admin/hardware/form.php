@@ -48,6 +48,7 @@ return [
     'serial_required_post_model_update' => ':asset_model wurde aktualisiert, um eine Seriennummer zu erfordern. Bitte fügen Sie eine Seriennummer für dieses Asset hinzu.',
     'status' => 'Status',
     'tag' => 'Asset Tag',
+    'latest_asset_tag' => 'Höchster vorhandener Asset-Tag',
     'update' => 'Asset Update',
     'warranty' => 'Garantie',
     'warranty_expires' => 'Garantie Ablaufdatum',
