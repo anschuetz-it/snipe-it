@@ -94,3 +94,7 @@ AGENTS.md
 boost.json
 CLAUDE.md
 opencode.json
+
+*.swp
+*.swo
+*.save

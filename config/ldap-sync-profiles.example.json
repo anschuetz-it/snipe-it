@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "profiles": [
+    {
+      "id": "australia-internal",
+      "name": "AUSTRALIA internal users",
+      "enabled": false,
+      "location": "AUSTRALIA",
+      "base_dn": "OU=Internal,OU=Users,DC=example,DC=com",
+      "filter": "&(objectCategory=Person)(sAMAccountName=*)(memberOf=CN=Location-AUSTRALIA,OU=Locations,OU=Applications,DC=example,DC=com)"
+    },
+    {
+      "id": "australia-external",
+      "name": "AUSTRALIA external users",
+      "enabled": false,
+      "location": "AUSTRALIA",
+      "base_dn": "OU=External Users,OU=Users,DC=example,DC=com",
+      "filter": "&(objectCategory=Person)(sAMAccountName=*)(memberOf=CN=Location-AUSTRALIA,OU=Locations,OU=Applications,DC=example,DC=com)"
+    },
+    {
+      "id": "australia-departed",
+      "name": "AUSTRALIA departed users",
+      "enabled": false,
+      "location": "AUSTRALIA",
+      "base_dn": "OU=Departed,OU=Users,DC=example,DC=com",
+      "filter": "&(objectCategory=Person)(sAMAccountName=*)(memberOf=CN=Departed-Users,OU=Users,DC=example,DC=com)"
+    },
+    {
+      "id": "bremerhaven-internal",
+      "name": "BREMERHAVEN internal users",
+      "enabled": false,
+      "location": "BREMERHAVEN",
+      "base_dn": "OU=Internal,OU=Users,DC=example,DC=com",
+      "filter": "&(objectCategory=Person)(sAMAccountName=*)(memberOf=CN=Location-BREMERHAVEN,OU=Locations,OU=Applications,DC=example,DC=com)"
+    },
+    {
+      "id": "bremerhaven-external",
+      "name": "BREMERHAVEN external users",
+      "enabled": false,
+      "location": "BREMERHAVEN",
+      "base_dn": "OU=External Users,OU=Users,DC=example,DC=com",
+      "filter": "&(objectCategory=Person)(sAMAccountName=*)(memberOf=CN=Location-BREMERHAVEN,OU=Locations,OU=Applications,DC=example,DC=com)"
+    },
+    {
+      "id": "bremerhaven-departed",
+      "name": "BREMERHAVEN departed users",
+      "enabled": false,
+      "location": "BREMERHAVEN",
+      "base_dn": "OU=Departed,OU=Users,DC=example,DC=com",
+      "filter": "&(objectCategory=Person)(sAMAccountName=*)(memberOf=CN=Departed-Users,OU=Users,DC=example,DC=com)"
+    },
+    {
+      "id": "kiel-internal",
+      "name": "KIEL internal users",
+      "enabled": false,
+      "location": "KIEL",
+      "base_dn": "OU=Internal,OU=Users,DC=example,DC=com",
+      "filter": "&(objectCategory=Person)(sAMAccountName=*)(memberOf=CN=Location-KIEL,OU=Locations,OU=Applications,DC=example,DC=com)"
+    },
+    {
+      "id": "kiel-external",
+      "name": "KIEL external users",
+      "enabled": false,
+      "location": "KIEL",
+      "base_dn": "OU=External Users,OU=Users,DC=example,DC=com",
+      "filter": "&(objectCategory=Person)(sAMAccountName=*)(memberOf=CN=Location-KIEL,OU=Locations,OU=Applications,DC=example,DC=com)"
+    },
+    {
+      "id": "kiel-departed",
+      "name": "KIEL departed users",
+      "enabled": false,
+      "location": "KIEL",
+      "base_dn": "OU=Departed,OU=Users,DC=example,DC=com",
+      "filter": "&(objectCategory=Person)(sAMAccountName=*)(memberOf=CN=Departed-Users,OU=Users,DC=example,DC=com)"
+    },
+    {
+      "id": "panama-internal",
+      "name": "PANAMA internal users",
+      "enabled": false,
+      "location": "PANAMA",
+      "base_dn": "OU=Internal,OU=Users,DC=example,DC=com",
+      "filter": "&(objectCategory=Person)(sAMAccountName=*)(memberOf=CN=Location-PANAMA,OU=Locations,OU=Applications,DC=example,DC=com)"
+    },
+    {
+      "id": "panama-external",
+      "name": "PANAMA external users",
+      "enabled": false,
+      "location": "PANAMA",
+      "base_dn": "OU=External Users,OU=Users,DC=example,DC=com",
+      "filter": "&(objectCategory=Person)(sAMAccountName=*)(memberOf=CN=Location-PANAMA,OU=Locations,OU=Applications,DC=example,DC=com)"
+    },
+    {
+      "id": "panama-departed",
+      "name": "PANAMA departed users",
+      "enabled": false,
+      "location": "PANAMA",
+      "base_dn": "OU=Departed,OU=Users,DC=example,DC=com",
+      "filter": "&(objectCategory=Person)(sAMAccountName=*)(memberOf=CN=Departed-Users,OU=Users,DC=example,DC=com)"
+    },
+    {
+      "id": "portsmouth-internal",
+      "name": "PORTSMOUTH internal users",
+      "enabled": false,
+      "location": "PORTSMOUTH",
+      "base_dn": "OU=Internal,OU=Users,DC=example,DC=com",
+      "filter": "&(objectCategory=Person)(sAMAccountName=*)(memberOf=CN=Location-PORTSMOUTH,OU=Locations,OU=Applications,DC=example,DC=com)"
+    },
+    {
+      "id": "portsmouth-external",
+      "name": "PORTSMOUTH external users",
+      "enabled": false,
+      "location": "PORTSMOUTH",
+      "base_dn": "OU=External Users,OU=Users,DC=example,DC=com",
+      "filter": "&(objectCategory=Person)(sAMAccountName=*)(memberOf=CN=Location-PORTSMOUTH,OU=Locations,OU=Applications,DC=example,DC=com)"
+    },
+    {
+      "id": "portsmouth-departed",
+      "name": "PORTSMOUTH departed users",
+      "enabled": false,
+      "location": "PORTSMOUTH",
+      "base_dn": "OU=Departed,OU=Users,DC=example,DC=com",
+      "filter": "&(objectCategory=Person)(sAMAccountName=*)(memberOf=CN=Departed-Users,OU=Users,DC=example,DC=com)"
+    },
+    {
+      "id": "rio-internal",
+      "name": "RIO internal users",
+      "enabled": false,
+      "location": "RIO",
+      "base_dn": "OU=Internal,OU=Users,DC=example,DC=com",
+      "filter": "&(objectCategory=Person)(sAMAccountName=*)(memberOf=CN=Location-RIO,OU=Locations,OU=Applications,DC=example,DC=com)"
+    },
+    {
+      "id": "rio-external",
+      "name": "RIO external users",
+      "enabled": false,
+      "location": "RIO",
+      "base_dn": "OU=External Users,OU=Users,DC=example,DC=com",
+      "filter": "&(objectCategory=Person)(sAMAccountName=*)(memberOf=CN=Location-RIO,OU=Locations,OU=Applications,DC=example,DC=com)"
+    },
+    {
+      "id": "rio-departed",
+      "name": "RIO departed users",
+      "enabled": false,
+      "location": "RIO",
+      "base_dn": "OU=Departed,OU=Users,DC=example,DC=com",
+      "filter": "&(objectCategory=Person)(sAMAccountName=*)(memberOf=CN=Departed-Users,OU=Users,DC=example,DC=com)"
+    },
+    {
+      "id": "san-diego-internal",
+      "name": "SAN-DIEGO internal users",
+      "enabled": false,
+      "location": "SAN-DIEGO",
+      "base_dn": "OU=Internal,OU=Users,DC=example,DC=com",
+      "filter": "&(objectCategory=Person)(sAMAccountName=*)(memberOf=CN=Location-SAN-DIEGO,OU=Locations,OU=Applications,DC=example,DC=com)"
+    },
+    {
+      "id": "san-diego-external",
+      "name": "SAN-DIEGO external users",
+      "enabled": false,
+      "location": "SAN-DIEGO",
+      "base_dn": "OU=External Users,OU=Users,DC=example,DC=com",
+      "filter": "&(objectCategory=Person)(sAMAccountName=*)(memberOf=CN=Location-SAN-DIEGO,OU=Locations,OU=Applications,DC=example,DC=com)"
+    },
+    {
+      "id": "san-diego-departed",
+      "name": "SAN-DIEGO departed users",
+      "enabled": false,
+      "location": "SAN-DIEGO",
+      "base_dn": "OU=Departed,OU=Users,DC=example,DC=com",
+      "filter": "&(objectCategory=Person)(sAMAccountName=*)(memberOf=CN=Departed-Users,OU=Users,DC=example,DC=com)"
+    },
+    {
+      "id": "shanghai-internal",
+      "name": "SHANGHAI internal users",
+      "enabled": false,
+      "location": "SHANGHAI",
+      "base_dn": "OU=Internal,OU=Users,DC=example,DC=com",
+      "filter": "&(objectCategory=Person)(sAMAccountName=*)(memberOf=CN=Location-SHANGHAI,OU=Locations,OU=Applications,DC=example,DC=com)"
+    },
+    {
+      "id": "shanghai-external",
+      "name": "SHANGHAI external users",
+      "enabled": false,
+      "location": "SHANGHAI",
+      "base_dn": "OU=External Users,OU=Users,DC=example,DC=com",
+      "filter": "&(objectCategory=Person)(sAMAccountName=*)(memberOf=CN=Location-SHANGHAI,OU=Locations,OU=Applications,DC=example,DC=com)"
+    },
+    {
+      "id": "shanghai-departed",
+      "name": "SHANGHAI departed users",
+      "enabled": false,
+      "location": "SHANGHAI",
+      "base_dn": "OU=Departed,OU=Users,DC=example,DC=com",
+      "filter": "&(objectCategory=Person)(sAMAccountName=*)(memberOf=CN=Departed-Users,OU=Users,DC=example,DC=com)"
+    },
+    {
+      "id": "singapore-internal",
+      "name": "SINGAPORE internal users",
+      "enabled": false,
+      "location": "SINGAPORE",
+      "base_dn": "OU=Internal,OU=Users,DC=example,DC=com",
+      "filter": "&(objectCategory=Person)(sAMAccountName=*)(memberOf=CN=Location-SINGAPORE,OU=Locations,OU=Applications,DC=example,DC=com)"
+    },
+    {
+      "id": "singapore-external",
+      "name": "SINGAPORE external users",
+      "enabled": false,
+      "location": "SINGAPORE",
+      "base_dn": "OU=External Users,OU=Users,DC=example,DC=com",
+      "filter": "&(objectCategory=Person)(sAMAccountName=*)(memberOf=CN=Location-SINGAPORE,OU=Locations,OU=Applications,DC=example,DC=com)"
+    },
+    {
+      "id": "singapore-departed",
+      "name": "SINGAPORE departed users",
+      "enabled": false,
+      "location": "SINGAPORE",
+      "base_dn": "OU=Departed,OU=Users,DC=example,DC=com",
+      "filter": "&(objectCategory=Person)(sAMAccountName=*)(memberOf=CN=Departed-Users,OU=Users,DC=example,DC=com)"
+    },
+    {
+      "id": "externe-internal",
+      "name": "EXTERNE internal users",
+      "enabled": false,
+      "location": "EXTERNE",
+      "base_dn": "OU=Internal,OU=Users,DC=example,DC=com",
+      "filter": "&(objectCategory=Person)(sAMAccountName=*)(memberOf=CN=Location-EXTERNE,OU=Locations,OU=Applications,DC=example,DC=com)"
+    },
+    {
+      "id": "externe-external",
+      "name": "EXTERNE external users",
+      "enabled": false,
+      "location": "EXTERNE",
+      "base_dn": "OU=External Users,OU=Users,DC=example,DC=com",
+      "filter": "&(objectCategory=Person)(sAMAccountName=*)(memberOf=CN=Location-EXTERNE,OU=Locations,OU=Applications,DC=example,DC=com)"
+    },
+    {
+      "id": "externe-departed",
+      "name": "EXTERNE departed users",
+      "enabled": false,
+      "location": "EXTERNE",
+      "base_dn": "OU=Departed,OU=Users,DC=example,DC=com",
+      "filter": "&(objectCategory=Person)(sAMAccountName=*)(memberOf=CN=Departed-Users,OU=Users,DC=example,DC=com)"
+    }
+  ]
+}
