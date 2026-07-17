@@ -25,6 +25,40 @@ class Kernel extends ConsoleKernel
         $schedule->command('backup:clean')->daily();
         $schedule->command('auth:clear-resets')->everyFifteenMinutes();
         $schedule->command('saml:clear_expired_nonces')->weekly();
+
+        if (config('custom_ldap_sync.schedule.enabled')) {
+            $schedule
+                ->command('snipeit:ldap-sync-profiles')
+                ->hourlyAt(
+                    (int) config(
+                        'custom_ldap_sync.schedule.minute',
+                    ),
+                )
+                ->between(
+                    (string) config(
+                        'custom_ldap_sync.schedule.start',
+                    ),
+                    (string) config(
+                        'custom_ldap_sync.schedule.end',
+                    ),
+                )
+                ->timezone(
+                    (string) config(
+                        'custom_ldap_sync.schedule.timezone',
+                    ),
+                )
+                ->withoutOverlapping(
+                    (int) config(
+                        'custom_ldap_sync.schedule.overlap_minutes',
+                    ),
+                )
+                ->runInBackground()
+                ->appendOutputTo(
+                    (string) config(
+                        'custom_ldap_sync.schedule.log_path',
+                    ),
+                );
+        }
     }
 
     /**
