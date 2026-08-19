@@ -10,6 +10,10 @@ use Throwable;
 
 class LdapSyncRunner
 {
+    public function __construct(
+        private readonly LdapSyncCompanyAssigner $companyAssigner,
+    ) {}
+
     public function run(LdapSyncProfile $profile): LdapSyncResult
     {
         if (Setting::getSettings()?->ldap_enabled != '1') {
@@ -18,7 +22,7 @@ class LdapSyncRunner
             );
         }
 
-        $output = new BufferedOutput();
+        $output = new BufferedOutput;
         $exitCode = 1;
         $throwable = null;
 
@@ -42,7 +46,7 @@ class LdapSyncRunner
         if ($payload === null) {
             return LdapSyncResult::failure(
                 $throwable?->getMessage()
-                    ?? 'LDAP sync did not return a valid JSON summary.',
+                ?? 'LDAP sync did not return a valid JSON summary.',
                 $exitCode,
             );
         }
@@ -71,11 +75,13 @@ class LdapSyncRunner
         foreach ($summary as $item) {
             if (! is_array($item)) {
                 $counts['other']++;
+
                 continue;
             }
 
             if (($item['status'] ?? null) === 'error') {
                 $counts['errors']++;
+
                 continue;
             }
 
@@ -92,20 +98,49 @@ class LdapSyncRunner
             }
         }
 
+        /** @var list<array<string, mixed>> $summary */
+        $companyAssignment = $this->companyAssigner->assign(
+            companyName: $profile->company,
+            summary: $summary,
+        );
+
+        $companyAssignmentSuccessful = ! $companyAssignment->configured
+            || (
+                $companyAssignment->companyFound
+                && ! $companyAssignment->hasErrors()
+            );
+
         $successful = $exitCode === 0
             && $throwable === null
-            && $counts['errors'] === 0;
+            && $counts['errors'] === 0
+            && $companyAssignmentSuccessful;
+
+        $errorMessage = null;
+
+        if (! $successful) {
+            if ($throwable !== null) {
+                $errorMessage = $throwable->getMessage();
+            } elseif (
+                $companyAssignment->configured
+                && ! $companyAssignment->companyFound
+            ) {
+                $errorMessage = sprintf(
+                    'Configured Snipe-IT company does not exist: %s',
+                    $companyAssignment->companyName,
+                );
+            } elseif ($companyAssignment->hasErrors()) {
+                $errorMessage = 'LDAP sync completed, but company assignment failed for one or more users.';
+            } else {
+                $errorMessage = 'LDAP sync completed with errors.';
+            }
+        }
 
         return new LdapSyncResult(
             successful: $successful,
             exitCode: $exitCode,
             counts: $counts,
-            errorMessage: $successful
-                ? null
-                : (
-                    $throwable?->getMessage()
-                    ?? 'LDAP sync completed with errors.'
-                ),
+            companyAssignment: $companyAssignment,
+            errorMessage: $errorMessage,
         );
     }
 

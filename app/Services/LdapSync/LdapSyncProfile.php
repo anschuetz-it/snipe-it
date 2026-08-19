@@ -11,10 +11,10 @@ final readonly class LdapSyncProfile
         public string $name,
         public bool $enabled,
         public string $location,
+        public ?string $company,
         public string $baseDn,
         public string $filter,
-    ) {
-    }
+    ) {}
 
     public static function fromArray(array $data, int $index): self
     {
@@ -27,6 +27,7 @@ final readonly class LdapSyncProfile
             name: self::requiredString($data, 'name', $context),
             enabled: self::requiredBoolean($data, 'enabled', $context),
             location: self::requiredString($data, 'location', $context),
+            company: self::optionalString($data, 'company', $context, 255),
             baseDn: self::requiredString($data, 'base_dn', $context),
             filter: self::requiredString($data, 'filter', $context),
         );
@@ -39,6 +40,7 @@ final readonly class LdapSyncProfile
             'name',
             'enabled',
             'location',
+            'company',
             'base_dn',
             'filter',
         ];
@@ -84,6 +86,46 @@ final readonly class LdapSyncProfile
             throw new InvalidArgumentException(sprintf(
                 '%s.id may only contain lowercase letters, numbers, dots, underscores, and hyphens.',
                 $context,
+            ));
+        }
+
+        return $value;
+    }
+
+    private static function optionalString(
+        array $data,
+        string $key,
+        string $context,
+        int $maximumLength,
+    ): ?string {
+        if (! array_key_exists($key, $data) || $data[$key] === null) {
+            return null;
+        }
+
+        if (! is_string($data[$key])) {
+            throw new InvalidArgumentException(sprintf(
+                '%s.%s must be a string or null.',
+                $context,
+                $key,
+            ));
+        }
+
+        $value = trim($data[$key]);
+
+        if ($value === '') {
+            throw new InvalidArgumentException(sprintf(
+                '%s.%s must not be empty.',
+                $context,
+                $key,
+            ));
+        }
+
+        if (mb_strlen($value) > $maximumLength) {
+            throw new InvalidArgumentException(sprintf(
+                '%s.%s must not exceed %d characters.',
+                $context,
+                $key,
+                $maximumLength,
             ));
         }
 

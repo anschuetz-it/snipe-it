@@ -18,9 +18,9 @@ final readonly class LdapSyncResult
         public bool $successful,
         public int $exitCode,
         public array $counts,
+        public LdapSyncCompanyAssignmentResult $companyAssignment,
         public ?string $errorMessage = null,
-    ) {
-    }
+    ) {}
 
     public static function failure(
         string $message,
@@ -30,6 +30,7 @@ final readonly class LdapSyncResult
             successful: false,
             exitCode: $exitCode,
             counts: self::emptyCounts(),
+            companyAssignment: LdapSyncCompanyAssignmentResult::notConfigured(),
             errorMessage: $message,
         );
     }
