@@ -14,3 +14,7 @@ node_modules
 *.swp
 *.swo
 *.save
+
+# Local environment files must never be copied into Docker images.
+.env
+.env.*
