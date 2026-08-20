@@ -306,8 +306,9 @@ class CheckoutAcceptance extends Model
             $pdf->Ln();
         }
 
+        $pdf->Ln();
         $pdf->writeHTML(trans('general.assigned_date').': '.e($data['check_out_date']), true, 0, true, 0, '');
-        $pdf->writeHTML(trans('general.accepted_date').': '.e($data['accepted_date']), true, 0, true, 0, '');
+        $pdf->writeHTML(trans('general.accepted_date').': '.e($data['accepted_date']).' ('.e($data['assigned_to']).')', true, 0, true, 0, '');
 
         return $pdf->Output($pdf_filename, 'S');
     }
